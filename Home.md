@@ -21,13 +21,15 @@ cp arcticcoin.conf.example /crypto/arcticcoin/arcticcoin.conf
 
 We need to create a random password to run the arc service securely:
 ```bash
-date`` +%s | sha256sum | base64 | head -c 64 ; echo
+date "+%s" | sha256sum | base64 | head -c 64 ; echo
 ```
 
 copy the long values and add it to the correct fields for username and password inside this file:
 ```bash
 nano /crypto/arcticcoin/arcticcoin.conf
-# Now that the arc configuration is setup we will download and install the arc container:
+```
+
+Now that the arc configuration is setup we will download and install the arc container:
 ```bash
 docker-compose up -d
 ```
